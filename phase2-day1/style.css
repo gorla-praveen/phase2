@@ -1,0 +1,187 @@
+```css
+/* RESET */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body{
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.header{
+  background: #111827;
+  padding: 15px 8%;
+}
+
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo{
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.nav-links{
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a{
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover{
+  color: #38bdf8;
+}
+
+/* HERO SECTION */
+.hero{
+  height: 90vh;
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-content h1{
+  font-size: 52px;
+  margin-bottom: 20px;
+}
+
+.hero-content p{
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.hero-content button{
+  padding: 12px 28px;
+  border: none;
+  background: white;
+  color: #2563eb;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover{
+  transform: scale(1.05);
+}
+
+/* SERVICES */
+.services{
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.services h2{
+  font-size: 40px;
+  margin-bottom: 40px;
+}
+
+.service-container{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card{
+  padding: 30px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-10px);
+}
+
+/* ABOUT SECTION */
+.about{
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.about-image img{
+  width: 100%;
+  border-radius: 10px;
+}
+
+.about-image{
+  flex: 1;
+}
+
+.about-content{
+  flex: 1;
+}
+
+.about-content h2{
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.about-content p{
+  margin-bottom: 20px;
+}
+
+.about-content button{
+  padding: 12px 24px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer{
+  background: #111827;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 768px){
+
+  .navbar{
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content h1{
+    font-size: 36px;
+  }
+
+  .service-container{
+    grid-template-columns: 1fr;
+  }
+
+  .about{
+    flex-direction: column;
+  }
+
+}
+```

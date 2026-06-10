@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAdmin — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       OVERLAY (mobile sidebar backdrop)
+  ══════════════════════════════════════════ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="bi bi-hexagon-fill"></i></span>
+      <span class="brand-name">NexusAdmin</span>
+    </div>
+
+    <div class="sidebar-section-label">Main</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="users">
+        <i class="bi bi-people-fill"></i>
+        <span>Users</span>
+        <span class="badge-pill">128</span>
+      </a>
+      <a href="#" class="nav-item" data-page="revenue">
+        <i class="bi bi-currency-dollar"></i>
+        <span>Revenue</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <i class="bi bi-bar-chart-fill"></i>
+        <span>Analytics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-section-label">Manage</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item" data-page="tasks">
+        <i class="bi bi-check2-square"></i>
+        <span>Tasks</span>
+        <span class="badge-pill urgent">5</span>
+      </a>
+      <a href="#" class="nav-item" data-page="notifications">
+        <i class="bi bi-bell-fill"></i>
+        <span>Notifications</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <i class="bi bi-gear-fill"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&size=40&rounded=true" alt="avatar" />
+      <div class="user-info">
+        <span class="user-name">Admin User</span>
+        <span class="user-role">Super Admin</span>
+      </div>
+      <a href="#" class="logout-btn" title="Logout"><i class="bi bi-box-arrow-right"></i></a>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT WRAPPER
+  ══════════════════════════════════════════ -->
+  <div class="main-wrapper">
+
+    <!-- FIXED HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="burger-btn" id="burgerBtn">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Search anything…" />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+        <button class="icon-btn" id="notifBtn">
+          <i class="bi bi-bell"></i>
+          <span class="dot-badge"></span>
+        </button>
+        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&size=36&rounded=true" alt="avatar" class="avatar-sm" />
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+      <!-- ─── DASHBOARD PAGE ─── -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard Overview</h1>
+            <p class="page-subtitle">Welcome back, Admin. Here's what's happening today.</p>
+          </div>
+          <div class="page-actions">
+            <span class="date-badge"><i class="bi bi-calendar3"></i> <span id="todayDate"></span></span>
+            <button class="btn-primary-custom"><i class="bi bi-plus-lg"></i> New Report</button>
+          </div>
+        </div>
+
+        <!-- Revenue Cards -->
+        <div class="row g-4 mb-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card card-blue">
+              <div class="stat-icon"><i class="bi bi-currency-dollar"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Total Revenue</span>
+                <span class="stat-value">$84,250</span>
+                <span class="stat-delta up"><i class="bi bi-arrow-up-short"></i>12.4% vs last month</span>
+              </div>
+              <div class="stat-sparkline" data-values="30,45,35,60,50,80,70,90"></div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card card-violet">
+              <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Active Users</span>
+                <span class="stat-value">3,842</span>
+                <span class="stat-delta up"><i class="bi bi-arrow-up-short"></i>8.1% vs last month</span>
+              </div>
+              <div class="stat-sparkline" data-values="20,40,30,55,45,60,70,65"></div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card card-teal">
+              <div class="stat-icon"><i class="bi bi-bag-check-fill"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">New Orders</span>
+                <span class="stat-value">1,293</span>
+                <span class="stat-delta down"><i class="bi bi-arrow-down-short"></i>3.2% vs last month</span>
+              </div>
+              <div class="stat-sparkline" data-values="60,50,55,40,45,35,50,45"></div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card card-amber">
+              <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Conversion Rate</span>
+                <span class="stat-value">5.67%</span>
+                <span class="stat-delta up"><i class="bi bi-arrow-up-short"></i>1.8% vs last month</span>
+              </div>
+              <div class="stat-sparkline" data-values="10,20,15,30,25,40,35,50"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-xl-8">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title"><i class="bi bi-bar-chart-fill"></i> Revenue Overview</h2>
+                <div class="panel-tabs">
+                  <button class="ptab active">Monthly</button>
+                  <button class="ptab">Weekly</button>
+                  <button class="ptab">Daily</button>
+                </div>
+              </div>
+              <canvas id="revenueChart" height="260"></canvas>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="panel h-100">
+              <div class="panel-header">
+                <h2 class="panel-title"><i class="bi bi-pie-chart-fill"></i> Traffic Sources</h2>
+              </div>
+              <canvas id="trafficChart" height="220"></canvas>
+              <ul class="legend-list" id="trafficLegend"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tasks + Notifications -->
+        <div class="row g-4 mb-4">
+          <!-- Task Progress Cards -->
+          <div class="col-xl-5">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title"><i class="bi bi-check2-all"></i> Task Progress</h2>
+                <button class="icon-btn-sm"><i class="bi bi-plus-lg"></i></button>
+              </div>
+              <div class="task-list">
+                <div class="task-item">
+                  <div class="task-meta">
+                    <span class="task-name">Redesign Landing Page</span>
+                    <span class="task-pct">82%</span>
+                  </div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:82%; --bar-color: var(--accent-blue)"></div>
+                  </div>
+                  <div class="task-tags"><span class="tag blue">Design</span><span class="tag">Due Jul 12</span></div>
+                </div>
+                <div class="task-item">
+                  <div class="task-meta">
+                    <span class="task-name">API Integration</span>
+                    <span class="task-pct">57%</span>
+                  </div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:57%; --bar-color: var(--accent-violet)"></div>
+                  </div>
+                  <div class="task-tags"><span class="tag violet">Dev</span><span class="tag">Due Jul 18</span></div>
+                </div>
+                <div class="task-item">
+                  <div class="task-meta">
+                    <span class="task-name">User Testing</span>
+                    <span class="task-pct">35%</span>
+                  </div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:35%; --bar-color: var(--accent-teal)"></div>
+                  </div>
+                  <div class="task-tags"><span class="tag teal">QA</span><span class="tag">Due Jul 22</span></div>
+                </div>
+                <div class="task-item">
+                  <div class="task-meta">
+                    <span class="task-name">Marketing Campaign</span>
+                    <span class="task-pct">91%</span>
+                  </div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:91%; --bar-color: var(--accent-amber)"></div>
+                  </div>
+                  <div class="task-tags"><span class="tag amber">Marketing</span><span class="tag">Due Jul 8</span></div>
+                </div>
+                <div class="task-item">
+                  <div class="task-meta">
+                    <span class="task-name">Database Migration</span>
+                    <span class="task-pct">14%</span>
+                  </div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:14%; --bar-color: #ef4444"></div>
+                  </div>
+                  <div class="task-tags"><span class="tag red">Critical</span><span class="tag">Due Jul 30</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="col-xl-7">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title"><i class="bi bi-bell-fill"></i> Notifications</h2>
+                <button class="text-btn" id="markAllRead">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div class="notif-item unread">
+                  <div class="notif-dot blue"></div>
+                  <div class="notif-content">
+                    <span class="notif-title">New user registered</span>
+                    <span class="notif-desc">Sarah Johnson just created an account via Google OAuth.</span>
+                    <span class="notif-time"><i class="bi bi-clock"></i> 2 min ago</span>
+                  </div>
+                  <span class="notif-badge new">New</span>
+                </div>
+                <div class="notif-item unread">
+                  <div class="notif-dot amber"></div>
+                  <div class="notif-content">
+                    <span class="notif-title">Payment received</span>
+                    <span class="notif-desc">Invoice #4821 for $2,400 has been paid by Acme Corp.</span>
+                    <span class="notif-time"><i class="bi bi-clock"></i> 14 min ago</span>
+                  </div>
+                  <span class="notif-badge new">New</span>
+                </div>
+                <div class="notif-item">
+                  <div class="notif-dot red"></div>
+                  <div class="notif-content">
+                    <span class="notif-title">Server alert</span>
+                    <span class="notif-desc">CPU usage hit 89% on prod-server-02. Auto-scaling triggered.</span>
+                    <span class="notif-time"><i class="bi bi-clock"></i> 1 hr ago</span>
+                  </div>
+                </div>
+                <div class="notif-item">
+                  <div class="notif-dot teal"></div>
+                  <div class="notif-content">
+                    <span class="notif-title">Deployment successful</span>
+                    <span class="notif-desc">v2.4.1 has been deployed to production environment.</span>
+                    <span class="notif-time"><i class="bi bi-clock"></i> 3 hr ago</span>
+                  </div>
+                </div>
+                <div class="notif-item">
+                  <div class="notif-dot violet"></div>
+                  <div class="notif-content">
+                    <span class="notif-title">Weekly report ready</span>
+                    <span class="notif-desc">Your analytics report for W26 is available for download.</span>
+                    <span class="notif-time"><i class="bi bi-clock"></i> Yesterday</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── USERS PAGE ─── -->
+      <section id="page-users" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">User Management</h1>
+            <p class="page-subtitle">Manage and monitor all registered users.</p>
+          </div>
+          <button class="btn-primary-custom"><i class="bi bi-person-plus-fill"></i> Add User</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="table-search">
+              <i class="bi bi-search"></i>
+              <input type="text" placeholder="Search users…" id="userSearch" />
+            </div>
+            <div class="d-flex gap-2">
+              <select class="select-filter" id="roleFilter">
+                <option value="">All Roles</option>
+                <option value="Admin">Admin</option>
+                <option value="Editor">Editor</option>
+                <option value="Viewer">Viewer</option>
+              </select>
+              <select class="select-filter" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="userTable">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAll" /></th>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="userTbody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo">Showing 1–10 of 24 users</span>
+            <div class="pagination-btns" id="pagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── REVENUE PAGE ─── -->
+      <section id="page-revenue" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Revenue Details</h1>
+            <p class="page-subtitle">Monitor your financial performance and trends.</p>
+          </div>
+        </div>
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="stat-card card-blue"><div class="stat-icon"><i class="bi bi-cash-stack"></i></div><div class="stat-body"><span class="stat-label">This Month</span><span class="stat-value">$24,800</span><span class="stat-delta up"><i class="bi bi-arrow-up-short"></i>9.2%</span></div></div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card card-teal"><div class="stat-icon"><i class="bi bi-receipt"></i></div><div class="stat-body"><span class="stat-label">Invoices Paid</span><span class="stat-value">342</span><span class="stat-delta up"><i class="bi bi-arrow-up-short"></i>4.5%</span></div></div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card card-amber"><div class="stat-icon"><i class="bi bi-exclamation-circle-fill"></i></div><div class="stat-body"><span class="stat-label">Pending</span><span class="stat-value">$3,120</span><span class="stat-delta down"><i class="bi bi-arrow-down-short"></i>1.1%</span></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2 class="panel-title"><i class="bi bi-bar-chart-line-fill"></i> Monthly Revenue</h2></div>
+          <canvas id="revenueChart2" height="280"></canvas>
+        </div>
+      </section>
+
+      <!-- ─── ANALYTICS PAGE ─── -->
+      <section id="page-analytics" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Analytics</h1>
+            <p class="page-subtitle">Deep dive into your platform metrics.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-xl-6">
+            <div class="panel"><div class="panel-header"><h2 class="panel-title"><i class="bi bi-graph-up"></i> User Growth</h2></div><canvas id="growthChart" height="260"></canvas></div>
+          </div>
+          <div class="col-xl-6">
+            <div class="panel"><div class="panel-header"><h2 class="panel-title"><i class="bi bi-pie-chart-fill"></i> Session Distribution</h2></div><canvas id="sessionChart" height="260"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── TASKS PAGE ─── -->
+      <section id="page-tasks" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Task Manager</h1>
+            <p class="page-subtitle">Track and manage all your team tasks.</p>
+          </div>
+          <button class="btn-primary-custom"><i class="bi bi-plus-lg"></i> Add Task</button>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="kanban-col">
+              <div class="kanban-header todo-h"><i class="bi bi-circle"></i> To Do <span class="k-count">3</span></div>
+              <div class="kanban-card"><span class="k-tag red">Urgent</span><p>Fix payment gateway timeout issue</p><div class="k-foot"><span><i class="bi bi-calendar3"></i> Jul 10</span><img src="https://ui-avatars.com/api/?name=A&size=24&background=6366f1&color=fff&rounded=true" /></div></div>
+              <div class="kanban-card"><span class="k-tag blue">Design</span><p>Create onboarding screens v2</p><div class="k-foot"><span><i class="bi bi-calendar3"></i> Jul 15</span><img src="https://ui-avatars.com/api/?name=B&size=24&background=14b8a6&color=fff&rounded=true" /></div></div>
+              <div class="kanban-card"><span class="k-tag amber">Research</span><p>Competitor analysis Q3</p><div class="k-foot"><span><i class="bi bi-calendar3"></i> Jul 20</span><img src="https://ui-avatars.com/api/?name=C&size=24&background=f59e0b&color=fff&rounded=true" /></div></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kanban-col">
+              <div class="kanban-header prog-h"><i class="bi bi-arrow-repeat"></i> In Progress <span class="k-count">2</span></div>
+              <div class="kanban-card"><span class="k-tag violet">Dev</span><p>API rate limiting implementation</p><div class="k-foot"><span><i class="bi bi-calendar3"></i> Jul 12</span><img src="https://ui-avatars.com/api/?name=D&size=24&background=8b5cf6&color=fff&rounded=true" /></div></div>
+              <div class="kanban-card"><span class="k-tag teal">QA</span><p>Regression testing release 2.4</p><div class="k-foot"><span><i class="bi bi-calendar3"></i> Jul 9</span><img src="https://ui-avatars.com/api/?name=E&size=24&background=14b8a6&color=fff&rounded=true" /></div></div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kanban-col">
+              <div class="kanban-header done-h"><i class="bi bi-check-circle-fill"></i> Done <span class="k-count">4</span></div>
+              <div class="kanban-card done"><p>Deploy v2.4.1 to production</p><div class="k-foot"><span><i class="bi bi-check2"></i> Completed</span><img src="https://ui-avatars.com/api/?name=F&size=24&background=22c55e&color=fff&rounded=true" /></div></div>
+              <div class="kanban-card done"><p>SEO audit & fixes</p><div class="k-foot"><span><i class="bi bi-check2"></i> Completed</span><img src="https://ui-avatars.com/api/?name=G&size=24&background=6366f1&color=fff&rounded=true" /></div></div>
+              <div class="kanban-card done"><p>Email template redesign</p><div class="k-foot"><span><i class="bi bi-check2"></i> Completed</span><img src="https://ui-avatars.com/api/?name=H&size=24&background=f59e0b&color=fff&rounded=true" /></div></div>
+              <div class="kanban-card done"><p>Onboard 3 new clients</p><div class="k-foot"><span><i class="bi bi-check2"></i> Completed</span><img src="https://ui-avatars.com/api/?name=I&size=24&background=14b8a6&color=fff&rounded=true" /></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── NOTIFICATIONS PAGE ─── -->
+      <section id="page-notifications" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Notifications Center</h1>
+            <p class="page-subtitle">All your alerts and updates in one place.</p>
+          </div>
+          <button class="text-btn" onclick="document.querySelectorAll('.notif-item').forEach(n=>n.classList.remove('unread'));document.querySelectorAll('.notif-badge').forEach(b=>b.remove());document.getElementById('notifBtn').querySelector('.dot-badge').style.display='none'">Mark all read</button>
+        </div>
+        <div class="panel">
+          <div class="notif-list full-notif">
+            <div class="notif-item unread"><div class="notif-dot blue"></div><div class="notif-content"><span class="notif-title">New user registered</span><span class="notif-desc">Sarah Johnson just created an account via Google OAuth.</span><span class="notif-time"><i class="bi bi-clock"></i> 2 min ago</span></div><span class="notif-badge new">New</span></div>
+            <div class="notif-item unread"><div class="notif-dot amber"></div><div class="notif-content"><span class="notif-title">Payment received</span><span class="notif-desc">Invoice #4821 for $2,400 has been paid by Acme Corp.</span><span class="notif-time"><i class="bi bi-clock"></i> 14 min ago</span></div><span class="notif-badge new">New</span></div>
+            <div class="notif-item"><div class="notif-dot red"></div><div class="notif-content"><span class="notif-title">Server alert</span><span class="notif-desc">CPU usage hit 89% on prod-server-02. Auto-scaling triggered.</span><span class="notif-time"><i class="bi bi-clock"></i> 1 hr ago</span></div></div>
+            <div class="notif-item"><div class="notif-dot teal"></div><div class="notif-content"><span class="notif-title">Deployment successful</span><span class="notif-desc">v2.4.1 has been deployed to production environment.</span><span class="notif-time"><i class="bi bi-clock"></i> 3 hr ago</span></div></div>
+            <div class="notif-item"><div class="notif-dot violet"></div><div class="notif-content"><span class="notif-title">Weekly report ready</span><span class="notif-desc">Your analytics report for W26 is available for download.</span><span class="notif-time"><i class="bi bi-clock"></i> Yesterday</span></div></div>
+            <div class="notif-item"><div class="notif-dot blue"></div><div class="notif-content"><span class="notif-title">New comment on issue #88</span><span class="notif-desc">Mark replied: "Fixed in the latest build, closing this."</span><span class="notif-time"><i class="bi bi-clock"></i> 2 days ago</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SETTINGS PAGE ─── -->
+      <section id="page-settings" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Manage your account, preferences, and system settings.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <!-- Profile -->
+          <div class="col-xl-6">
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title"><i class="bi bi-person-circle"></i> Profile Settings</h2></div>
+              <div class="settings-form">
+                <div class="avatar-upload">
+                  <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&size=80&rounded=true" alt="profile" />
+                  <button class="btn-outline-custom"><i class="bi bi-camera"></i> Change Photo</button>
+                </div>
+                <div class="form-group"><label>Full Name</label><input type="text" class="form-input" value="Admin User" /></div>
+                <div class="form-group"><label>Email Address</label><input type="email" class="form-input" value="admin@nexus.io" /></div>
+                <div class="form-group"><label>Username</label><input type="text" class="form-input" value="@adminuser" /></div>
+                <div class="form-group"><label>Bio</label><textarea class="form-input" rows="3">Full-stack administrator managing NexusAdmin platform.</textarea></div>
+                <button class="btn-primary-custom">Save Changes</button>
+              </div>
+            </div>
+          </div>
+          <!-- Security & Preferences -->
+          <div class="col-xl-6">
+            <div class="panel mb-4">
+              <div class="panel-header"><h2 class="panel-title"><i class="bi bi-shield-lock-fill"></i> Security</h2></div>
+              <div class="settings-form">
+                <div class="form-group"><label>Current Password</label><input type="password" class="form-input" placeholder="••••••••" /></div>
+                <div class="form-group"><label>New Password</label><input type="password" class="form-input" placeholder="••••••••" /></div>
+                <div class="form-group"><label>Confirm Password</label><input type="password" class="form-input" placeholder="••••••••" /></div>
+                <button class="btn-primary-custom">Update Password</button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title"><i class="bi bi-toggles"></i> Preferences</h2></div>
+              <div class="pref-list">
+                <div class="pref-item"><div><span class="pref-name">Email Notifications</span><span class="pref-desc">Receive alerts via email</span></div><label class="toggle-switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+                <div class="pref-item"><div><span class="pref-name">Two-Factor Auth</span><span class="pref-desc">Extra layer of security</span></div><label class="toggle-switch"><input type="checkbox" /><span class="slider"></span></label></div>
+                <div class="pref-item"><div><span class="pref-name">Activity Digest</span><span class="pref-desc">Weekly summary report</span></div><label class="toggle-switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+                <div class="pref-item"><div><span class="pref-name">Dark Mode</span><span class="pref-desc">Toggle light / dark theme</span></div><label class="toggle-switch"><input type="checkbox" id="prefDarkToggle" /><span class="slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
